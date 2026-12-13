@@ -1,0 +1,6 @@
+{
+  "name": "CodeBloodedAI CI",
+  "description": "Org-standard lint (ShellCheck, ruff, markdownlint) and tests via the shared reusable workflows.",
+  "iconName": "octicon check-circle",
+  "categories": ["Continuous integration", "Shell", "Python"]
+}

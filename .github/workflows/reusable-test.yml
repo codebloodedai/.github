@@ -1,0 +1,84 @@
+name: Reusable · Test
+
+# Call from any CodeBloodedAI repo:
+#   jobs:
+#     test:
+#       uses: codebloodedai/.github/.github/workflows/reusable-test.yml@main
+#       with:
+#         language: python          # python | shell | node
+#         python-versions: '["3.9", "3.12", "3.13"]'
+#         test-command: pytest -q   # optional override
+
+on:
+  workflow_call:
+    inputs:
+      language:
+        description: python, shell or node
+        type: string
+        required: true
+      python-versions:
+        description: JSON list of Python versions (language=python)
+        type: string
+        default: '["3.12"]'
+      node-version:
+        type: string
+        default: "20"
+      os:
+        description: JSON list of runners
+        type: string
+        default: '["ubuntu-latest", "macos-latest"]'
+      test-command:
+        description: Override the default test command
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.os) }}
+        python: ${{ fromJSON(inputs.language == 'python' && inputs.python-versions || '["none"]') }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - if: ${{ inputs.language == 'python' }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - if: ${{ inputs.language == 'python' }}
+        name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]" || pip install -e .
+          pip install pytest
+
+      - if: ${{ inputs.language == 'node' }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version }}
+      - if: ${{ inputs.language == 'node' }}
+        run: npm ci
+
+      - if: ${{ inputs.language == 'shell' }}
+        name: Install bats and jq
+        run: |
+          if [ "$RUNNER_OS" = "macOS" ]; then brew install bats-core jq; else sudo apt-get update -q && sudo apt-get install -yq bats jq; fi
+
+      - name: Run tests
+        shell: bash
+        env:
+          CMD: ${{ inputs.test-command }}
+          LANG_IN: ${{ inputs.language }}
+        run: |
+          if [ -n "$CMD" ]; then eval "$CMD"; exit; fi
+          case "$LANG_IN" in
+            python) python -m pytest -v --tb=short ;;
+            node)   npm test ;;
+            shell)  if [ -d tests ] || [ -d test ]; then bats -r "$( [ -d tests ] && echo tests || echo test )"; else echo "No tests/ directory; nothing to run."; fi ;;
+            *)      echo "Unknown language: $LANG_IN"; exit 1 ;;
+          esac
