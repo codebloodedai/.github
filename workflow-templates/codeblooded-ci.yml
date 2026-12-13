@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [$default-branch]
+  pull_request:
+
+jobs:
+  lint:
+    uses: codebloodedai/.github/.github/workflows/reusable-lint.yml@main
+    with:
+      shell: true      # set to match this repo
+      python: false
+      markdown: true
+
+  test:
+    uses: codebloodedai/.github/.github/workflows/reusable-test.yml@main
+    with:
+      language: shell  # python | shell | node

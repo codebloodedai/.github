@@ -1,0 +1,6 @@
+{
+  "name": "CodeBloodedAI Release",
+  "description": "Create a GitHub release from a vX.Y.Z tag with notes from CHANGELOG.md.",
+  "iconName": "octicon tag",
+  "categories": ["Deployment"]
+}

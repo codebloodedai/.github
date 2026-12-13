@@ -1,0 +1,43 @@
+name: Improvement
+description: Make something that already exists better (performance, UX, docs, refactor, tests).
+title: "improve: "
+labels: ["improvement", "triage"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Performance
+        - Usability / developer experience
+        - Documentation
+        - Code quality / refactor
+        - Tests / CI
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current behavior
+      description: What exists today, with file paths or commands where it helps.
+    validations:
+      required: true
+  - type: textarea
+    id: improved
+    attributes:
+      label: Suggested improvement
+    validations:
+      required: true
+  - type: textarea
+    id: benefit
+    attributes:
+      label: Why it matters
+      description: Who benefits and how. Numbers welcome (time saved, size reduced).
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and this isn't a duplicate.
+          required: true

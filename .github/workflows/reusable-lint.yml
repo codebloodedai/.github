@@ -1,0 +1,73 @@
+name: Reusable · Lint
+
+# Call from any CodeBloodedAI repo:
+#   jobs:
+#     lint:
+#       uses: codebloodedai/.github/.github/workflows/reusable-lint.yml@main
+#       with:
+#         shell: true
+#         python: false
+#         markdown: true
+
+on:
+  workflow_call:
+    inputs:
+      shell:
+        description: Run ShellCheck on all *.sh files and files with a bash/sh shebang
+        type: boolean
+        default: false
+      python:
+        description: Run ruff check + ruff format --check
+        type: boolean
+        default: false
+      markdown:
+        description: Run markdownlint-cli2 on all Markdown files
+        type: boolean
+        default: true
+      python-version:
+        type: string
+        default: "3.12"
+
+permissions:
+  contents: read
+
+jobs:
+  shellcheck:
+    if: ${{ inputs.shell }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck
+        run: |
+          mapfile -t files < <( { git ls-files '*.sh'; git grep -lE '^#!.*\b(ba)?sh\b' -- ':!*.md' || true; } | sort -u )
+          if [ "${#files[@]}" -eq 0 ]; then echo "No shell files."; exit 0; fi
+          printf '%s\n' "${files[@]}"
+          shellcheck --severity=warning "${files[@]}"
+
+  ruff:
+    if: ${{ inputs.python }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python-version }}
+      - run: pip install ruff
+      - run: ruff check .
+      - run: ruff format --check .
+
+  markdownlint:
+    if: ${{ inputs.markdown }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: markdownlint-cli2
+        run: |
+          # Uses the repo's .markdownlint-cli2.* config if present, otherwise the org default below.
+          if ! ls .markdownlint-cli2.* .markdownlint.* >/dev/null 2>&1; then
+            printf '{ "default": true, "MD013": false, "MD033": false, "MD041": false, "MD060": false }\n' > .markdownlint.json
+          fi
+          npx --yes markdownlint-cli2 "**/*.md" "#node_modules" "#.git"
