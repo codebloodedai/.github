@@ -67,7 +67,9 @@ jobs:
       - name: markdownlint-cli2
         run: |
           # Uses the repo's .markdownlint-cli2.* config if present, otherwise the org default below.
-          if ! ls .markdownlint-cli2.* .markdownlint.* >/dev/null 2>&1; then
+          shopt -s nullglob
+          configs=(.markdownlint-cli2.* .markdownlint.*)
+          if [ "${#configs[@]}" -eq 0 ]; then
             printf '{ "default": true, "MD013": false, "MD033": false, "MD041": false, "MD060": false }\n' > .markdownlint.json
           fi
           npx --yes markdownlint-cli2 "**/*.md" "#node_modules" "#.git"
