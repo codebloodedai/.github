@@ -2,6 +2,12 @@
 
 These standards apply to every CodeBloodedAI repository. A repo's own `CONTRIBUTING.md` can add to them (setup steps, test commands) but doesn't relax them.
 
+## Project status
+
+Every repo is labeled on the [org profile](https://github.com/codebloodedai):
+🟢 **Active** projects get reviews and releases. 🧪 **Experimental** projects are shared as-is, so PRs may wait or be declined.
+📦 **Archived** projects are read-only. Fork them instead.
+
 ## Before you start
 
 - **Search first.** Check open issues and PRs so you don't duplicate work.

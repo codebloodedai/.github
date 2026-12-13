@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="CodeBloodedAI — tooling for AI-native developers">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="CodeBloodedAI — small tools, useful experiments, open source">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0b0b10"/>
@@ -19,6 +19,6 @@
     <tspan fill="#ff2d55">&gt;_</tspan> CodeBlooded<tspan fill="#ff2d55">AI</tspan>
   </text>
   <text x="100" y="192" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" fill="#a1a1aa">
-    Tooling for AI-native developers. We ship fast. We don't waste cycles.
+    Small tools. Useful experiments. Open source.
   </text>
 </svg>
