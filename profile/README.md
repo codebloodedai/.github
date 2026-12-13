@@ -26,6 +26,8 @@ Take what helps. Fork what you like. Make it yours.
 | --- | --- | --- |
 | 🟢 Active | [**claude-codestart**](https://github.com/codebloodedai/claude-codestart) | Ends cold starts for Claude Code sessions. A Bash script builds a Markdown context file your agent loads at session start. |
 | 🟢 Active | [**claude-code-ops-commands**](https://github.com/codebloodedai/claude-code-ops-commands) | Reusable commands for checkpoints, daily notes, status and a Markdown vault, run from one terminal session. |
+| 🧪 Experimental | [**acp-pulse**](https://github.com/codebloodedai/acp-pulse) | Wraps any ACP agent and keeps a live Markdown note of its activity and pending approvals, so you can watch parallel sessions at a glance. |
+| 🧪 Experimental | [**acp-relay**](https://github.com/codebloodedai/acp-relay) | Builds a Markdown handoff checkpoint from your goal, git and acp-pulse, then hands it to a fresh ACP agent. |
 | 🧪 Experimental | [**claude-cortex**](https://github.com/codebloodedai/claude-cortex) | Auto-capture and semantic recall for AI coding agents. Shared as-is, no guarantees. |
 
 ### What the labels mean
