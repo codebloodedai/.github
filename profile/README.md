@@ -4,21 +4,17 @@
 
 # CodeBloodedAI
 
-**Small tools. Useful experiments. Open source.**
+Open-source tools for Claude Code and the Agent Client Protocol (ACP). Each project works independently. Pick the task you want to improve.
 
-I'm Rudy. I build things to solve problems I run into in my day-to-day work. When something might be useful to someone else, I share it here.
+## A day in Claude Code
 
-You'll find a mix of:
+1. **Start with context.** [Claude Codestart](https://github.com/codebloodedai/claude-codestart) builds a Markdown briefing from daily notes, Git and optional GitHub activity.
+2. **Find a past decision.** [Claude Cortex](https://github.com/codebloodedai/claude-cortex) indexes project notes locally for semantic search.
+3. **Close the session.** [Ops Commands](https://github.com/codebloodedai/claude-code-ops-commands) turns progress into a checkpoint you can review.
 
-- AI agent tools and skills
-- Developer utilities
-- Automation scripts
-- Workflow templates
-- Weekend projects and experiments
+## Hand work to another agent
 
-Most projects are small, practical, and designed to be modified. Some are actively maintained. Others are experiments shared as-is.
-
-Take what helps. Fork what you like. Make it yours.
+[ACP Pulse](https://github.com/codebloodedai/acp-pulse) tracks activity and pending approvals in a Markdown note. [ACP Relay](https://github.com/codebloodedai/acp-relay) can include selected fields from that note in a handoff with a goal and Git summary. Preview it locally before deciding whether to send it.
 
 ## Projects
 
@@ -45,5 +41,3 @@ Issues and PRs are welcome. Read the [contribution guide](https://github.com/cod
 ## License
 
 Unless a repo says otherwise, everything here is MIT licensed.
-
-Built by [@rudymartinezai](https://github.com/rudymartinezai) · [codeblooded.ai](https://codeblooded.ai)
